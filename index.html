@@ -3,6 +3,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Do’stlar arenasi</title>
 <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;800;900&display=swap" rel="stylesheet">
 <style>
 :root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg1:#f4f1ea;--bg2:#e9eee9;--glass:rgba(255,255,255,.65);--line:rgba(60,70,90,.14);--fg:#2d2f38;--mut:#6b6f7b;--a1:#5b7db1;--a2:#6aa393;color-scheme:light}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg1:#1c2129;--bg2:#222a30;--glass:rgba(255,255,255,.05);--line:rgba(255,255,255,.1);--fg:#dde1e8;--mut:#98a0ae;--a1:#7f9fcb;--a2:#7fb3a3;color-scheme:dark}}
@@ -90,7 +91,106 @@ select{font:inherit;padding:10px;border-radius:12px;border:1px solid var(--line)
 .lc{flex:none;width:200px;height:200px;border-radius:14px;background:linear-gradient(160deg,var(--c1),var(--c2));display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;padding:14px;font-size:17px;text-align:left}
 .lc span{font-size:56px;margin-bottom:auto}
 @media(max-width:640px){.ban{grid-template-columns:1fr}}
-</style></head><body><div id="nav"></div><div id="app"></div>
+
+body{font-family:"Nunito",system-ui,-apple-system,"Segoe UI",sans-serif}
+body::before,body::after{content:"";position:fixed;z-index:-1;width:55vmax;height:55vmax;border-radius:50%;filter:blur(70px);opacity:.16;animation:fl 20s ease-in-out infinite alternate;pointer-events:none}
+body::before{left:-18vmax;top:-18vmax;background:var(--a1)}
+body::after{right:-18vmax;bottom:-18vmax;background:var(--a2);animation-delay:-8s}
+@keyframes fl{to{transform:translate(6vmax,5vmax) scale(1.15)}}
+@keyframes bob{50%{transform:translateY(-6px)}}
+@keyframes shake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+.logo{width:104px;height:104px;margin:0 auto 6px;border-radius:30px;display:grid;place-items:center;font-size:56px;filter:none;background:linear-gradient(135deg,var(--a1),var(--a2));box-shadow:0 10px 24px rgba(0,0,0,.2);animation:bob 4s ease-in-out infinite}
+.card{box-shadow:0 6px 20px rgba(0,0,0,.06)}
+.btn{box-shadow:0 5px 0 rgba(0,0,0,.2)}.btn:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(0,0,0,.2)}
+.kc{position:relative;overflow:hidden;transition:transform .15s,box-shadow .15s}
+.kc::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.16) 1.5px,transparent 1.5px);background-size:14px 14px;pointer-events:none}
+.kc:hover{transform:translateY(-4px) rotate(-.6deg);box-shadow:0 14px 26px rgba(0,0,0,.3)}
+.ki{filter:drop-shadow(0 6px 8px rgba(0,0,0,.3));animation:bob 3.5s ease-in-out infinite}
+.cat,.lc{transition:transform .15s}.cat:hover,.lc:hover{transform:translateY(-3px)}
+.cat span{filter:drop-shadow(0 4px 6px rgba(0,0,0,.25))}
+.opts button{box-shadow:0 5px 0 rgba(0,0,0,.28);border-radius:16px;transition:transform .08s,box-shadow .08s}
+.opts button:active:not(:disabled){transform:translateY(4px);box-shadow:0 1px 0 rgba(0,0,0,.28)}
+.ring{position:relative;width:56px;height:56px;color:var(--fg)}
+.ring svg{transform:rotate(-90deg);width:100%;height:100%}
+.ring circle{fill:none;stroke-width:4}.rb{stroke:var(--line)}
+.rf{stroke:var(--a1);stroke-linecap:round;stroke-dasharray:119.4;stroke-dashoffset:0;transition:stroke-dashoffset .25s linear}
+.ring b{position:absolute;inset:0;display:grid;place-items:center;font-size:18px}
+.msg.ok{color:#4f9a68}.msg.no{color:#c8606b;animation:shake .4s}
+.pd{box-shadow:0 8px 18px rgba(0,0,0,.2)}.pd span{font-size:22px;font-weight:900}
+.rx,.tapb{box-shadow:0 8px 0 rgba(0,0,0,.25)}.tapb:active{transform:translateY(5px);box-shadow:0 3px 0 rgba(0,0,0,.25)}
+.av{font-size:19px}
+
+/* ---------- Kahoot uslubi ---------- */
+:root,:root:not([data-theme="light"]),:root[data-theme="dark"]{--bg1:#f2f2f2;--bg2:#f2f2f2;--glass:#fff;--line:#d8d8d8;--fg:#333;--mut:#6b6b6b;--a1:#46178f;--a2:#864cbf;color-scheme:light}
+body{font-family:"Montserrat",system-ui,-apple-system,"Segoe UI",sans-serif;background:#f2f2f2;color:#333}
+body::before,body::after{display:none}
+h1{background:none;color:#46178f;-webkit-text-fill-color:#46178f}
+button{border-radius:6px}
+.btn{background:#26890c;box-shadow:0 4px 0 #1a5e08}
+.btn.alt{background:#333;box-shadow:0 4px 0 #000}
+.card{background:#fff;border:0;border-radius:10px;box-shadow:0 2px 6px rgba(0,0,0,.12);backdrop-filter:none;-webkit-backdrop-filter:none}
+input{border:2px solid #ccc;border-radius:6px;background:#fff;color:#333}
+input:focus{border-color:#46178f;box-shadow:none}
+.logo{background:#46178f;border-radius:20px;box-shadow:0 4px 0 #2d0f5e;animation:none}
+.code{background:none;color:#333;-webkit-text-fill-color:#333;font-weight:900}
+#nav{background:#381272;box-shadow:0 2px 0 rgba(0,0,0,.25)}
+#nav>b{font-style:italic;font-weight:900;font-size:24px;letter-spacing:-.5px}
+.nv{border-radius:6px;border:1px solid rgba(255,255,255,.3)}
+.nv.d{background:#0e6b34}.nv.s{background:#cc9a06}.nv.p{background:#0f4fa3}.nv.m{background:#a3123a}.nv.j{background:#5b2aa8}
+#nav input{border-radius:6px;border:0}
+.o0{background:#e21b3c}.o1{background:#1368ce}.o2{background:#d89e00}.o3{background:#26890c}
+.opts button{border-radius:6px;box-shadow:inset 0 -5px 0 rgba(0,0,0,.25);min-height:96px;display:flex;align-items:center;justify-content:flex-start;text-align:left;gap:12px;font-size:19px;font-weight:700}
+.opts button:active:not(:disabled){transform:none;box-shadow:inset 0 -2px 0 rgba(0,0,0,.25)}
+.sh2{font-style:normal;font-size:34px;line-height:1;flex:none;width:40px;text-align:center}
+.rx.wait{background:#e21b3c}.rx.go{background:#26890c}.tapb{background:#46178f}
+.cat{border-radius:8px;box-shadow:0 2px 6px rgba(0,0,0,.2)}
+.cat b{text-shadow:0 1px 3px rgba(0,0,0,.4)}
+.kc{border-radius:8px;padding:0;gap:0;min-height:215px;background:var(--c2)}
+.kc .kt{position:absolute;top:8px;left:8px;right:8px;z-index:1}
+.kc .kt span,.kc .kt span:last-child{background:rgba(0,0,0,.45);padding:2px 8px;border-radius:12px}
+.kc .ki{background:linear-gradient(var(--c1),var(--c2));height:112px;flex:none}
+.kc .kn{background:rgba(0,0,0,.4);padding:10px 10px 2px;font-weight:700;flex:1;position:relative}
+.kc .ks{background:rgba(0,0,0,.4);padding:2px 10px 10px;position:relative}
+.band{display:grid;grid-template-columns:190px minmax(0,1fr);gap:16px;align-items:center;background:#e7e7e7;border-radius:12px;padding:16px;margin:16px 0}
+.band h3{margin:0;font-size:19px;line-height:1.25}
+@media(max-width:700px){.band{grid-template-columns:1fr}}
+.bn{position:relative;overflow:hidden;min-height:150px;padding-right:120px;border-radius:12px}
+.bn::after{content:attr(data-e);position:absolute;right:16px;bottom:8px;font-size:84px;filter:drop-shadow(0 6px 8px rgba(0,0,0,.35))}
+.bn .chip.w{border-radius:6px;font-weight:800}
+body.game{background:#46178f;color:#fff;--fg:#fff;--mut:rgba(255,255,255,.75);--glass:rgba(255,255,255,.12);--line:rgba(255,255,255,.22)}
+body.game h1,body.game h2{color:#fff;-webkit-text-fill-color:#fff}
+body.game .card{background:#fff;color:#333;--fg:#333;--mut:#666;--glass:#f5f5f5;--line:#ddd}
+body.game .card h1{color:#46178f;-webkit-text-fill-color:#46178f}
+body.game .btn{background:#fff;color:#333;box-shadow:0 4px 0 #b0b0b0}
+body.game .card .btn{background:#26890c;color:#fff;box-shadow:0 4px 0 #1a5e08}
+body.game .card .btn.alt{background:#333;box-shadow:0 4px 0 #000}
+body.game .chip{background:rgba(255,255,255,.16);color:#fff;border:0}
+body.game .chip.on{background:#fff;color:#46178f}
+body.game .card .chip{background:#eee;color:#333}
+body.game .card .chip.on{background:#46178f;color:#fff}
+body.game .pl{background:rgba(0,0,0,.28);border:0;color:#fff}
+body.game .gm{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.25);color:#fff}
+body.game .gm.on{background:#fff;color:#46178f;border-color:#fff;box-shadow:none}
+body.game .q{background:#fff;color:#333;padding:22px 16px;border-radius:8px;box-shadow:0 4px 0 rgba(0,0,0,.25)}
+body.game .tb{background:rgba(255,255,255,.2)}body.game .tb i{background:#fff}
+body.game .ring{color:#fff}body.game .rf{stroke:#fff}body.game .rb{stroke:rgba(255,255,255,.25)}
+body.game .bar{color:#fff}
+body.game li{background:#fff;color:#333;border:0;border-radius:6px;box-shadow:0 3px 0 rgba(0,0,0,.2)}
+body.game li.me{box-shadow:0 3px 0 rgba(0,0,0,.2),0 0 0 3px #ffa602}
+body.game .pd{background:linear-gradient(#864cbf,#6a35a8);border-radius:6px 6px 0 0}
+body.game .msg{color:#fff}
+body.game .msg.ok{background:#26890c;border-radius:8px;padding:14px}
+body.game .msg.no{background:#e21b3c;border-radius:8px;padding:14px}
+body.game .e{color:#ffc2cc}
+body.game .or,body.game .hero p{color:rgba(255,255,255,.8)}
+body.game .logo{background:#fff;box-shadow:0 4px 0 rgba(0,0,0,.25)}
+
+body.game::before{display:block;content:"";position:fixed;inset:0;z-index:-1;width:auto;height:auto;border-radius:0;filter:none;opacity:.08;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cg fill='white'%3E%3Cpath d='M22 46l16-28 16 28z'/%3E%3Cpath d='M124 34l14 16-14 16-14-16z'/%3E%3Ccircle cx='44' cy='136' r='13'/%3E%3Crect x='116' y='120' width='26' height='26' rx='3'/%3E%3C/g%3E%3C/svg%3E");background-size:180px 180px;animation:drift 40s linear infinite}
+@keyframes drift{to{background-position:180px 180px}}
+body.game .q{font-size:26px}
+body.game .hero h1{font-size:34px}
+#snd{position:fixed;right:14px;bottom:14px;z-index:8;width:46px;height:46px;padding:0;border-radius:50%;background:#333;font-size:20px;box-shadow:0 3px 0 rgba(0,0,0,.3)}
+</style></head><body><div id="nav"></div><div id="app"></div><button id="snd" aria-label="Ovoz">🔊</button>
 <script>
 const QB={"Umumiy bilim":[
 {q:"O’zbekiston poytaxti qaysi shahar?",o:["Samarqand","Toshkent","Buxoro","Xiva"],c:1},
@@ -222,6 +322,426 @@ Object.assign(QB,{
 {q:"«Casa» nima degani?",o:["Mashina","Uy","Daraxt","Kitob"],c:1},
 {q:"«Gato» nima degani?",o:["It","Qush","Mushuk","Ot"],c:2}]
 });
+const Z=(q,o,c)=>({q,o,c});
+const add=(k,a)=>QB[k].push(...a);
+add("Matematika",[
+Z("25 + 38 nechaga teng?",["53","63","73","62"],1),
+Z("9 × 7 nechaga teng?",["56","63","72","54"],1),
+Z("144 ÷ 12 nechaga teng?",["10","11","12","14"],2),
+Z("Tomoni 5 sm bo’lgan kvadratning perimetri?",["10 sm","15 sm","20 sm","25 sm"],2),
+Z("2³ (ikkining kubi) nechaga teng?",["6","8","9","12"],1),
+Z("Doiraning diametri radiusidan necha marta katta?",["1","2","3","4"],1),
+Z("1000 ning 10 foizi nechaga teng?",["10","100","1","50"],1),
+Z("Qaysi son juft?",["27","35","48","51"],2),
+Z("Eng katta bir xonali son qaysi?",["8","9","10","7"],1),
+Z("100 − 37 nechaga teng?",["73","63","67","53"],1)]);
+add("Tarix",[
+Z("Amir Temur davlatining poytaxti qaysi shahar edi?",["Buxoro","Samarqand","Xiva","Toshkent"],1),
+Z("Al-Xorazmiy qaysi fan asoschilaridan biri?",["Algebra","Biologiya","Geografiya","Falsafa"],0),
+Z("Abu Ali ibn Sino qaysi sohada mashhur?",["Tibbiyot","Harbiy ish","Me’morchilik","Savdo"],0),
+Z("Alisher Navoiy qaysi asrda yashagan?",["XII asr","XV asr","XVIII asr","XX asr"],1),
+Z("Birinchi jahon urushi qaysi yilda boshlangan?",["1905","1914","1918","1939"],1),
+Z("Qadimgi Misr hukmdorlari qanday atalgan?",["Sulton","Fir’avn","Xon","Imperator"],1),
+Z("Kolumb Amerikaga qaysi yili yetib borgan?",["1392","1492","1592","1692"],1),
+Z("Qadimgi Rimda oliy hukmdor qanday atalgan?",["Imperator","Shoh","Amir","Xon"],0),
+Z("Yuriy Gagarin qaysi yili koinotga uchgan?",["1951","1957","1961","1969"],2),
+Z("Ikkinchi jahon urushi qaysi yilda tugagan?",["1943","1944","1945","1946"],2)]);
+add("Geografiya",[
+Z("Dunyodagi eng uzun daryolardan biri qaysi?",["Nil","Sirdaryo","Volga","Dunay"],0),
+Z("Eng katta issiq cho’l qaysi?",["Qizilqum","Sahroi Kabir","Gobi","Qoraqum"],1),
+Z("Italiya poytaxti qaysi shahar?",["Milan","Rim","Venetsiya","Neapol"],1),
+Z("Misr qaysi qit’ada joylashgan?",["Osiyo","Afrika","Yevropa","Amerika"],1),
+Z("Baykal nima?",["Ko’l","Daryo","Tog’","Cho’l"],0),
+Z("Germaniya poytaxti qaysi shahar?",["Myunxen","Berlin","Gamburg","Vena"],1),
+Z("Amerika va Yevropa orasida qaysi okean bor?",["Tinch","Atlantika","Hind","Shimoliy Muz"],1),
+Z("Turkiya poytaxti qaysi shahar?",["Istanbul","Ankara","Izmir","Bursa"],1),
+Z("Dunyoda maydoni eng katta davlat qaysi?",["Xitoy","Rossiya","AQSh","Kanada"],1),
+Z("Orol dengizi qaysi mintaqada joylashgan?",["Markaziy Osiyo","Janubiy Amerika","Afrika","Avstraliya"],0)]);
+add("Biologiya",[
+Z("Odamda necha juft xromosoma bor?",["21","22","23","24"],2),
+Z("Qaysi vitamin quyosh nuri ta’sirida hosil bo’ladi?",["A","C","D","B12"],2),
+Z("Hasharotlarning nechta oyog’i bor?",["4","6","8","10"],1),
+Z("Suvda ham, quruqlikda ham yashaydigan hayvonlar qanday ataladi?",["Sudralib yuruvchilar","Amfibiyalar","Qushlar","Baliqlar"],1),
+Z("Nafas olishni qaysi a’zo ta’minlaydi?",["Oshqozon","O’pka","Jigar","Buyrak"],1),
+Z("Mevali daraxtda urug’ qayerda bo’ladi?",["Mevada","Bargda","Ildizda","Poyada"],0),
+Z("Qonga qizil rang beruvchi modda?",["Gemoglobin","Insulin","Xlorofill","Kalsiy"],0),
+Z("Quruqlikdagi eng katta hayvon qaysi?",["Fil","Zubr","Jirafa","Karkidon"],0),
+Z("Kalsiy asosan qaysi to’qima uchun muhim?",["Suyak","Teri","Qon","Soch"],0),
+Z("Bakteriyalarga qarshi qaysi dori ishlatiladi?",["Antibiotik","Vitamin C","Glyukoza","Kislorod"],0)]);
+add("Fizika",[
+Z("Quvvat birligi qaysi?",["Vatt","Nyuton","Joul","Om"],0),
+Z("Energiya birligi qaysi?",["Paskal","Joul","Amper","Volt"],1),
+Z("Elektr kuchlanishi birligi qaysi?",["Amper","Om","Volt","Vatt"],2),
+Z("Yorug’likning oynadan qaytishi nima deyiladi?",["Akslanish","Erish","Bug’lanish","Kondensatsiya"],0),
+Z("Magnit qaysi metallni tortadi?",["Mis","Temir","Alyuminiy","Oltin"],1),
+Z("Elektr qarshiligi birligi qaysi?",["Om","Amper","Vatt","Volt"],0),
+Z("Tezlik formulasi qaysi?",["v = s / t","v = s · t","v = t / s","v = s + t"],0),
+Z("Quyosh nuri Yerga taxminan necha daqiqada yetib keladi?",["1","8","30","60"],1),
+Z("Qaysi holatda moddaning shakli ham, hajmi ham o’zgarmaydi?",["Qattiq","Suyuq","Gaz","Plazma"],0),
+Z("Bosim birligi qaysi?",["Paskal","Joul","Vatt","Nyuton"],0)]);
+add("Informatika",[
+Z("Qaysi qurilma chiqarish qurilmasi?",["Klaviatura","Sichqoncha","Monitor","Skaner"],2),
+Z("1 kilobayt an’anaviy ravishda necha baytga teng?",["100","1000","1024","2048"],2),
+Z("Qaysi biri internet brauzer?",["Chrome","Word","Excel","Paint"],0),
+Z("«.jpg» kengaytmali fayl nima bo’ladi?",["Rasm","Musiqa","Video","Matn"],0),
+Z("Wi-Fi nima uchun kerak?",["Simsiz internet","Chop etish","Ovoz","Elektr"],0),
+Z("RAM nima?",["Tezkor xotira","Doimiy xotira","Protsessor","Monitor"],0),
+Z("Qaysi til veb-sahifalarni interaktiv qiladi?",["JavaScript","Excel","Photoshop","Word"],0),
+Z("Ctrl + C nima qiladi?",["Nusxalaydi","O’chiradi","Qo’yadi","Saqlaydi"],0),
+Z("Ctrl + V nima qiladi?",["Qo’yadi","Nusxalaydi","Kesadi","Yopadi"],0),
+Z("Elektron pochta manzilida qaysi belgi bo’ladi?",["@","#","$","%"],0)]);
+add("Rus tili",[
+Z("«Привет» nima degani?",["Salom","Xayr","Rahmat","Iltimos"],0),
+Z("«До свидания» nima degani?",["Salom","Xayr","Kechirasiz","Rahmat"],1),
+Z("«Вода» nima degani?",["Non","Sut","Suv","Choy"],2),
+Z("«Хлеб» nima degani?",["Non","Suv","Go’sht","Sabzi"],0),
+Z("«Да» va «Нет» qanday tarjima qilinadi?",["Ha va yo’q","Yo’q va ha","Salom va xayr","Bir va ikki"],0),
+Z("«Дом» nima degani?",["Mashina","Uy","Maktab","Daraxt"],1),
+Z("«Книга» nima degani?",["Qalam","Daftar","Kitob","Stol"],2),
+Z("«Пожалуйста» nima degani?",["Iltimos","Xayr","Yaxshi","Ertaga"],0),
+Z("«Кошка» nima degani?",["It","Mushuk","Ot","Qush"],1),
+Z("«Школа» nima degani?",["Bog’","Maktab","Shifoxona","Do’kon"],1)]);
+add("Ingliz tili",[
+Z("«Water» nima degani?",["Suv","Non","Sut","Olma"],0),
+Z("«Book» nima degani?",["Qalam","Kitob","Stol","Eshik"],1),
+Z("«Thank you» nima degani?",["Iltimos","Xayr","Rahmat","Salom"],2),
+Z("«House» nima degani?",["Uy","Mashina","Bog’","Ko’cha"],0),
+Z("«Cat» nima degani?",["It","Mushuk","Qush","Baliq"],1),
+Z("«Red» qaysi rang?",["Ko’k","Yashil","Qizil","Sariq"],2),
+Z("«Friend» nima degani?",["Dushman","Do’st","O’qituvchi","Qo’shni"],1),
+Z("«Goodbye» nima degani?",["Salom","Xayr","Rahmat","Kechirasiz"],1),
+Z("«Seven» qaysi son?",["5","6","7","8"],2),
+Z("«School» nima degani?",["Maktab","Bozor","Uy","Bog’"],0)]);
+add("Umumiy bilim",[
+Z("Bir yilda necha oy bor?",["10","11","12","13"],2),
+Z("Qaysi hayvon «cho’l kemasi» deyiladi?",["Ot","Tuya","Fil","Eshak"],1),
+Z("Svetoforda to’xtash uchun qaysi rang yonadi?",["Yashil","Sariq","Qizil","Ko’k"],2),
+Z("Haftada necha kun bor?",["5","6","7","8"],2),
+Z("Quyosh qaysi tomondan chiqadi?",["Sharq","G’arb","Shimol","Janub"],0),
+Z("Olimpiya o’yinlari necha yilda bir marta o’tkaziladi?",["2","3","4","5"],2),
+Z("Futbol jamoasi maydonda nechta o’yinchi bilan o’ynaydi?",["9","10","11","12"],2),
+Z("Kamalakda nechta rang bor?",["5","6","7","8"],2),
+Z("Shaxmat taxtasida nechta katak bor?",["32","48","64","81"],2),
+Z("Navro’z qaysi fasl bayrami?",["Bahor","Yoz","Kuz","Qish"],0)]);
+add("Nemis tili",[
+Z("«Haus» nima degani?",["Uy","Mashina","Daraxt","Kitob"],0),
+Z("«Buch» nima degani?",["Qalam","Kitob","Stol","Non"],1),
+Z("«Katze» nima degani?",["It","Mushuk","Qush","Ot"],1),
+Z("«Brot» nima degani?",["Non","Sut","Suv","Pishloq"],0),
+Z("«Danke schön» nima degani?",["Katta rahmat","Xayr","Salom","Uzr"],0),
+Z("«Tschüss» nima degani?",["Salom","Xayr","Rahmat","Iltimos"],1),
+Z("«Drei» qaysi son?",["1","2","3","4"],2),
+Z("«Schule» nima degani?",["Maktab","Bozor","Bog’","Uy"],0)]);
+add("Fransuz tili",[
+Z("«Au revoir» nima degani?",["Salom","Xayr","Rahmat","Iltimos"],1),
+Z("«Maison» nima degani?",["Uy","Mashina","Daraxt","Kitob"],0),
+Z("«Livre» nima degani?",["Qalam","Kitob","Non","Stol"],1),
+Z("«Chien» nima degani?",["It","Mushuk","Qush","Ot"],0),
+Z("«Oui» va «Non» qanday tarjima qilinadi?",["Ha va yo’q","Yo’q va ha","Salom va xayr","Bor va yo’q"],0),
+Z("«Pomme» nima degani?",["Nok","Olma","Uzum","Banan"],1),
+Z("«Trois» qaysi son?",["1","2","3","4"],2),
+Z("«S’il vous plaît» nima degani?",["Iltimos","Xayr","Salom","Rahmat"],0)]);
+add("Ispan tili",[
+Z("«Adiós» nima degani?",["Salom","Xayr","Rahmat","Iltimos"],1),
+Z("«Libro» nima degani?",["Qalam","Kitob","Non","Stol"],1),
+Z("«Perro» nima degani?",["It","Mushuk","Qush","Ot"],0),
+Z("«Pan» nima degani?",["Non","Sut","Suv","Pishloq"],0),
+Z("«Sí» va «No» qanday tarjima qilinadi?",["Ha va yo’q","Salom va xayr","Bor va yo’q","Katta va kichik"],0),
+Z("«Tres» qaysi son?",["1","2","3","4"],2),
+Z("«Por favor» nima degani?",["Iltimos","Xayr","Salom","Rahmat"],0),
+Z("«Escuela» nima degani?",["Maktab","Bozor","Bog’","Uy"],0)]);
+let SG=0;const MIXK="🎓 Aralash";
+const G=(k,g,a)=>{(QB[k]=QB[k]||[]).push(...a.map(x=>({...x,gr:g})));};
+G("Matematika",6,[
+Z("−5 + 8 nechaga teng?",["3","−3","13","−13"],0),
+Z("Qaysi son tub son?",["15","21","17","27"],2),
+Z("3/4 + 1/4 nechaga teng?",["1","4/8","1/2","2"],0),
+Z("6 : 9 nisbatning eng sodda ko’rinishi?",["2 : 3","3 : 2","1 : 3","3 : 4"],0)]);
+G("Matematika",7,[
+Z("2x + 6 = 14 tenglamada x nechaga teng?",["3","4","5","10"],1),
+Z("(a + b)² ifodaning yoyilmasi qaysi?",["a² + b²","a² + 2ab + b²","a² − 2ab + b²","2a + 2b"],1),
+Z("y = 2x + 1 funksiyada x = 3 bo’lsa, y nechaga teng?",["5","6","7","8"],2),
+Z("Teng yonli uchburchakda kamida nechta tomon teng?",["Hech biri","Ikkita","Uchta","To’rtta"],1)]);
+G("Matematika",8,[
+Z("√144 nechaga teng?",["11","12","13","14"],1),
+Z("Pifagor teoremasi: a² + b² = ?",["c","c²","2c","c³"],1),
+Z("x² = 49 tenglamaning yechimi?",["7","−7","±7","49"],2),
+Z("To’g’ri to’rtburchakning yuzi formulasi?",["a + b","a · b","2(a + b)","a²"],1)]);
+G("Matematika",9,[
+Z("x² − 5x + 6 = 0 tenglamaning ildizlari?",["2 va 3","1 va 6","−2 va −3","5 va 1"],0),
+Z("sin 30° nechaga teng?",["1/2","√3/2","1","0"],0),
+Z("Arifmetik progressiyada a₁ = 2, d = 3 bo’lsa, a₃ nechaga teng?",["5","8","11","6"],1),
+Z("Doira yuzining formulasi qaysi?",["2πr","πr²","πd","r²"],1)]);
+G("Matematika",10,[
+Z("log₂ 8 nechaga teng?",["2","3","4","8"],1),
+Z("(x²)′ hosila nechaga teng?",["x","2x","x²","2"],1),
+Z("cos 0° nechaga teng?",["0","1","−1","1/2"],1),
+Z("5! (besh faktorial) nechaga teng?",["25","60","120","720"],2)]);
+G("Matematika",11,[
+Z("∫ 2x dx nechaga teng?",["x² + C","2x² + C","x + C","2 + C"],0),
+Z("Shar hajmining formulasi qaysi?",["4πr²","(4/3)πr³","πr²h","(1/3)πr²h"],1),
+Z("lim (x → 0) sin x / x nechaga teng?",["0","1","∞","−1"],1),
+Z("(sin x)′ hosila nechaga teng?",["cos x","−cos x","−sin x","tg x"],0)]);
+G("Fizika",7,[
+Z("Tezlikning SI dagi birligi qaysi?",["m/s","km","kg","s"],0),
+Z("Zichlik formulasi qaysi?",["ρ = m / V","ρ = m · V","ρ = V / m","ρ = m + V"],0),
+Z("Og’irlik kuchi formulasi qaysi?",["F = mg","F = m / g","F = m + g","F = g / m"],0),
+Z("Bosim formulasi qaysi?",["p = F / S","p = F · S","p = S / F","p = m / V"],0)]);
+G("Fizika",8,[
+Z("Issiqlik miqdorining birligi qaysi?",["Joul","Nyuton","Vatt","Amper"],0),
+Z("Om qonuni qaysi?",["I = U / R","I = U · R","I = R / U","I = U + R"],0),
+Z("Elektr toki nima?",["Zaryadlarning tartibli harakati","Atomlar issiqligi","Magnit maydon","Yorug’lik tezligi"],0),
+Z("Parallel ulanishda kuchlanish qanday bo’ladi?",["Hamma tarmoqda bir xil","Yig’indiga teng","Nolga teng","Har xil"],0)]);
+G("Fizika",9,[
+Z("Nyutonning ikkinchi qonuni qaysi?",["F = ma","F = mv","F = m / a","F = a / m"],0),
+Z("Erkin tushish tezlanishi taxminan qancha?",["9,8 m/s²","98 m/s²","0,98 m/s²","1 m/s²"],0),
+Z("Jism impulsi formulasi qaysi?",["p = mv","p = m / v","p = ma","p = Fs"],0),
+Z("Kinetik energiya formulasi qaysi?",["mv² / 2","mgh","mv","ma"],0)]);
+G("Fizika",10,[
+Z("Ideal gaz holat tenglamasi qaysi?",["pV = νRT","p = V / T","V = pT","T = pV"],0),
+Z("Termodinamikaning birinchi qonuni nimani ifodalaydi?",["Energiyaning saqlanishi","Tezlikni","Bosimni","Massani faqat"],0),
+Z("Kulon qonuni nimani aniqlaydi?",["Zaryadlar o’zaro ta’sirini","Og’irlikni","Ishqalanishni","Elastiklikni"],0),
+Z("Kondensator sig’imining birligi qaysi?",["Farad","Henri","Tesla","Veber"],0)]);
+G("Fizika",11,[
+Z("Foton energiyasi formulasi qaysi?",["E = hν","E = mc","E = mv","E = h / ν"],0),
+Z("Eynshteynning mashhur formulasi E = ?",["mc²","mv²","mgh","hν²"],0),
+Z("Atom yadrosi qaysi zarralardan iborat?",["Proton va neytron","Elektron va proton","Neytron va elektron","Faqat proton"],0),
+Z("Elektromagnit induksiyani kim kashf etgan?",["Faradey","Nyuton","Galiley","Arximed"],0)]);
+G("Kimyo",7,[
+Z("Suvning kimyoviy formulasi qaysi?",["H₂O","CO₂","O₂","NaCl"],0),
+Z("Kislorodning kimyoviy belgisi qaysi?",["O","K","Ka","Os"],0),
+Z("Toza modda nima?",["Bir xil zarralardan iborat modda","Aralashma","Havo","Tuproq"],0),
+Z("Qaysi biri fizik hodisa?",["Muzning erishi","Temirning zanglashi","Yog’ning yonishi","Sutning achishi"],0)]);
+G("Kimyo",8,[
+Z("Osh tuzining formulasi qaysi?",["NaCl","KCl","CaCO₃","NaOH"],0),
+Z("Oksidlar necha elementdan tuzilgan?",["Ikkita (biri kislorod)","Bitta","Uchta","To’rtta"],0),
+Z("pH = 7 bo’lsa, muhit qanday?",["Neytral","Kislotali","Ishqoriy","Tuzli"],0),
+Z("Eng yengil gaz qaysi?",["Vodorod","Geliy","Kislorod","Azot"],0)]);
+G("Kimyo",9,[
+Z("Davriy jadvalda nechta davr bor?",["7","8","9","10"],0),
+Z("Kislota + asos reaksiyasida nima hosil bo’ladi?",["Tuz va suv","Faqat gaz","Oksid","Metall"],0),
+Z("Qaysi moddada ion bog’lanish bor?",["NaCl","H₂O","O₂","CH₄"],0),
+Z("Avogadro soni taxminan qancha?",["6,02·10²³","3,14","9,8","1,6·10⁻¹⁹"],0)]);
+G("Kimyo",10,[
+Z("Metanning formulasi qaysi?",["CH₄","C₂H₆","C₂H₂","CO"],0),
+Z("Organik moddalarning asosiy elementi qaysi?",["Uglerod","Temir","Natriy","Xlor"],0),
+Z("Etil spirtning formulasi qaysi?",["C₂H₅OH","CH₃OH","C₆H₁₂O₆","CH₃COOH"],0),
+Z("Alkanlarning umumiy formulasi qaysi?",["CₙH₂ₙ₊₂","CₙH₂ₙ","CₙH₂ₙ₋₂","CₙHₙ"],0)]);
+G("Kimyo",11,[
+Z("Glyukozaning formulasi qaysi?",["C₆H₁₂O₆","C₁₂H₂₂O₁₁","C₂H₅OH","CH₃COOH"],0),
+Z("Oqsillar qaysi monomerlardan tuzilgan?",["Aminokislotalar","Glyukoza","Yog’ kislotalari","Nuklein asoslar"],0),
+Z("Elektroliz nima?",["Tok ta’sirida moddaning parchalanishi","Isitish","Erish","Bug’lanish"],0),
+Z("Elektrmanfiyligi eng katta element qaysi?",["Ftor","Kislorod","Xlor","Azot"],0)]);
+G("Biologiya",6,[
+Z("O’simlik hujayrasida bor, hayvon hujayrasida yo’q qism?",["Hujayra devori","Yadro","Sitoplazma","Membrana"],0),
+Z("O’simlik ildizining asosiy vazifasi?",["Suv va tuz shimish","Fotosintez","Urug’ hosil qilish","Gullash"],0),
+Z("Gul qaysi organ turiga kiradi?",["Generativ organ","Vegetativ organ","Ildiz","Poya"],0),
+Z("Fotosintez natijasida qaysi gaz ajraladi?",["Kislorod","Azot","Vodorod","Metan"],0)]);
+G("Biologiya",7,[
+Z("Qaysi hayvonlar umurtqasiz?",["Hasharotlar","Baliqlar","Qushlar","Sutemizuvchilar"],0),
+Z("Baliqlar qaysi a’zo bilan nafas oladi?",["Jabra","O’pka","Faqat teri","Traxeya"],0),
+Z("Qushlarning tanasi nima bilan qoplangan?",["Patlar","Tangachalar","Jun","Yalang’och teri"],0),
+Z("Sutemizuvchilar bolasini nima bilan boqadi?",["Sut","Urug’","Hasharot","Baliq"],0)]);
+G("Biologiya",8,[
+Z("Qonning qaysi hujayralari kislorod tashiydi?",["Eritrotsitlar","Leykotsitlar","Trombotsitlar","Limfotsitlar"],0),
+Z("Odam yuragi necha kamerali?",["4","2","3","5"],0),
+Z("Oshqozonda hazmda qaysi kislota ishtirok etadi?",["Xlorid kislota","Sulfat kislota","Sirka kislota","Nitrat kislota"],0),
+Z("Insulin qaysi bezda ishlanadi?",["Oshqozon osti bezi","Jigar","Qalqonsimon bez","Buyrak"],0)]);
+G("Biologiya",9,[
+Z("DNK qanday tuzilishga ega?",["Qo’sh spiral","Bir zanjirli halqa","Kub","Tekis plastinka"],0),
+Z("Mitoz nima?",["Hujayraning bo’linishi","Hujayra o’sishi","Fotosintez","Nafas olish"],0),
+Z("Genetika asoschisi kim?",["Mendel","Darvin","Paster","Linney"],0),
+Z("Hujayraning energiya stansiyasi qaysi?",["Mitoxondriya","Yadro","Ribosoma","Vakuola"],0)]);
+G("Biologiya",10,[
+Z("Evolyutsiya nazariyasi muallifi kim?",["Charlz Darvin","Mendel","Pavlov","Paster"],0),
+Z("Ekotizimda ishlab chiqaruvchilar kimlar?",["Yashil o’simliklar","Yirtqichlar","O’txo’r hayvonlar","Zamburug’larning hammasi"],0),
+Z("Biosfera nima?",["Yerda hayot tarqalgan qobiq","Faqat okean","Atmosferaning yuqori qatlami","Yer yadrosi"],0),
+Z("Ekotizim nimalardan tashkil topgan?",["Tirik va notirik tabiatdan","Faqat hayvonlardan","Faqat o’simliklardan","Faqat tuproqdan"],0)]);
+G("Biologiya",11,[
+Z("Ribosomada nima sintezlanadi?",["Oqsil","Yog’","Glyukoza","DNK"],0),
+Z("Irsiy axborot qaysi molekulada saqlanadi?",["DNK","Glyukoza","ATF","Yog’"],0),
+Z("ATF ning vazifasi nima?",["Energiya manbai","Irsiy axborot","Oqsil hosil qilish","Qon tashish"],0),
+Z("Immunitet nima?",["Organizmning himoya tizimi","Hazm tizimi","Nafas olish","Qon aylanishi"],0)]);
+G("Tarix",6,[
+Z("Qadimgi Misrda ehromlar kimlar uchun qurilgan?",["Fir’avnlar","Dehqonlar","Savdogarlar","Askarlar"],0),
+Z("Olimpiya o’yinlari qaysi qadimgi mamlakatda boshlangan?",["Gresiya","Misr","Xitoy","Hindiston"],0),
+Z("Buyuk Xitoy devori nima uchun qurilgan?",["Chegarani himoya qilish uchun","Savdo uchun","Suv uchun","Ibodat uchun"],0),
+Z("Qadimgi Rim davlatining poytaxti qaysi shahar?",["Rim","Afina","Karfagen","Sparta"],0)]);
+G("Tarix",7,[
+Z("Amir Temur qaysi yili vafot etgan?",["1405","1336","1370","1500"],0),
+Z("Mirzo Ulug’bek rasadxonasi qaysi shaharda qurilgan?",["Samarqand","Buxoro","Toshkent","Xiva"],0),
+Z("Xorazmshohlar davlati qaysi hududda bo’lgan?",["Xorazm","Farg’ona","Surxondaryo","Sirdaryo"],0),
+Z("Imom Buxoriy qaysi ilm sohasida mashhur?",["Hadis ilmi","Astronomiya","Tibbiyot","Matematika"],0)]);
+G("Tarix",8,[
+Z("Boburning mashhur asari qaysi?",["Boburnoma","Xamsa","Shohnoma","Qutadg’u bilig"],0),
+Z("O’zbekiston Konstitutsiyasi qachon qabul qilingan?",["1992-yil 8-dekabr","1991-yil 1-sentabr","1995-yil","2000-yil"],0),
+Z("Turkiston general-gubernatorligini qaysi davlat tuzgan?",["Rossiya imperiyasi","Fransiya","Angliya","Xitoy"],0),
+Z("Jadidchilik harakati nimani targ’ib qilgan?",["Ma’rifat va yangilanishni","Urushni","Faqat savdoni","Hunarmandchilikni"],0)]);
+G("Tarix",9,[
+Z("O’zbekiston BMTga qachon a’zo bo’lgan?",["1992-yil","1991-yil","1995-yil","2000-yil"],0),
+Z("O’zbekiston davlat bayrog’i qaysi yili qabul qilingan?",["1991","1992","1990","1995"],0),
+Z("O’zbekistonning birinchi Prezidenti kim?",["Islom Karimov","Shavkat Mirziyoyev","Abdulla Qodiriy","Alisher Navoiy"],0),
+Z("Vatan himoyachilari kuni qachon nishonlanadi?",["14-yanvar","9-may","1-sentabr","21-mart"],0)]);
+G("Tarix",10,[
+Z("Sovet Ittifoqi qaysi yili tarqalgan?",["1991","1989","1985","1993"],0),
+Z("Birinchi jahon urushida qaysi ittifoq bor edi?",["Antanta","NATO","Varshava shartnomasi","BMT"],0),
+Z("Buyuk Fransuz inqilobi qaysi yili boshlangan?",["1789","1689","1889","1917"],0),
+Z("Rossiyada Oktabr inqilobi qaysi yili bo’lgan?",["1917","1905","1921","1939"],0)]);
+G("Tarix",11,[
+Z("NATO qaysi yili tuzilgan?",["1949","1939","1955","1991"],0),
+Z("BMT qaysi yili tashkil topgan?",["1945","1919","1955","1939"],0),
+Z("Berlin devori qaysi yili qulagan?",["1989","1961","1991","1975"],0),
+Z("O’zbekiston Mustaqilligi kuni qachon nishonlanadi?",["1-sentabr","9-may","21-mart","8-dekabr"],0)]);
+G("Geografiya",6,[
+Z("Yer qanday shaklga ega?",["Geoid (shar shakli)","Kub","Tekis","Konus"],0),
+Z("Eng uzun parallel qaysi?",["Ekvator","Qutb doirasi","Tropik","Bosh meridian"],0),
+Z("Eng kichik qit’a qaysi?",["Avstraliya","Yevropa","Antarktida","Janubiy Amerika"],0),
+Z("Yer o’z o’qi atrofida necha soatda to’liq aylanadi?",["24","12","365","48"],0)]);
+G("Geografiya",7,[
+Z("Maydoni bo’yicha eng katta ko’l (dengiz) qaysi?",["Kaspiy dengizi","Baykal","Viktoriya","Superior"],0),
+Z("Amazonka daryosi qaysi qit’ada oqadi?",["Janubiy Amerika","Afrika","Osiyo","Shimoliy Amerika"],0),
+Z("Sahroi Kabir qaysi qit’ada joylashgan?",["Afrika","Osiyo","Avstraliya","Yevropa"],0),
+Z("Himolay tog’lari qaysi qit’ada?",["Osiyo","Afrika","Yevropa","Amerika"],0)]);
+G("Geografiya",8,[
+Z("Eng chuqur okean qaysi?",["Tinch okeani","Atlantika","Hind","Shimoliy Muz"],0),
+Z("Markaziy Osiyoning eng katta daryolari qaysilar?",["Amudaryo va Sirdaryo","Volga va Don","Nil","Gang"],0),
+Z("Mussonlar asosan qaysi mintaqada xos?",["Janubiy Osiyo","Markaziy Osiyo","Shimoliy Yevropa","Antarktida"],0),
+Z("Eng sovuq qit’a qaysi?",["Antarktida","Afrika","Osiyo","Avstraliya"],0)]);
+G("Geografiya",9,[
+Z("O’zbekiston maydoni taxminan qancha?",["449 ming km²","1 mln km²","100 ming km²","2 mln km²"],0),
+Z("O’zbekistonda nechta viloyat bor?",["12","14","10","16"],0),
+Z("Qoraqalpog’iston Respublikasining poytaxti qaysi shahar?",["Nukus","Urganch","Termiz","Qarshi"],0),
+Z("Farg’ona vodiysi nechta viloyatni o’z ichiga oladi?",["3","2","4","5"],0)]);
+G("Geografiya",10,[
+Z("Dunyo aholisi taxminan qancha?",["8 mlrd","4 mlrd","12 mlrd","2 mlrd"],0),
+Z("Qaysi davlat orol davlat?",["Yaponiya","Qozog’iston","Germaniya","Fransiya"],0),
+Z("Qaysi davlat G7 tarkibiga kiradi?",["Yaponiya","Xitoy","Hindiston","Braziliya"],0),
+Z("Ekvator atrofida iqlim qanday?",["Issiq va nam","Sovuq","Quruq cho’l","Mo’tadil"],0)]);
+G("Geografiya",11,[
+Z("BMT shtab-kvartirasi qaysi shaharda joylashgan?",["Nyu-York","Jeneva","Parij","London"],0),
+Z("Globallashuv nima?",["Mamlakatlarning o’zaro bog’lanishi","Urush","Sovuq iqlim","Cho’llanish"],0),
+Z("Orol fojiasining asosiy sababi nima?",["Daryo suvidan haddan ziyod foydalanish","Zilzila","Vulqon","Sovuq"],0),
+Z("Qaysi biri qayta tiklanadigan energiya manbai?",["Quyosh energiyasi","Ko’mir","Neft","Tabiiy gaz"],0)]);
+G("Informatika",6,[
+Z("Fayl nima?",["Nomlangan axborot to’plami","Faqat dastur","Ekran","Sichqoncha"],0),
+Z("Papka nima uchun kerak?",["Fayllarni guruhlash uchun","Ovoz uchun","Chop etish uchun","Internet uchun"],0),
+Z("Qaysi biri matn muharriri?",["Word","Chrome","Paint","Skaner"],0),
+Z("Klaviaturadagi probel tugmasi nima qiladi?",["Bo’sh joy qo’yadi","O’chiradi","Saqlaydi","Yopadi"],0)]);
+G("Informatika",7,[
+Z("Algoritm nima?",["Amallar ketma-ketligi","Dastur nomi","Qurilma","Kabel"],0),
+Z("Blok-sxemada shart qaysi shaklda ko’rsatiladi?",["Romb","Doira","Uchburchak","Yulduz"],0),
+Z("Excel qanday dastur?",["Elektron jadval","Matn muharriri","Brauzer","O’yin"],0),
+Z("Slaydlarni qaysi dasturda yaratiladi?",["PowerPoint","Notepad","Paint","Chrome"],0)]);
+G("Informatika",8,[
+Z("Ikkilik 101 sonining o’nlik ko’rinishi?",["5","3","6","7"],0),
+Z("Scratch nima?",["Vizual dasturlash muhiti","Brauzer","Antivirus","Elektron jadval"],0),
+Z("Pythonda ekranga chiqarish funksiyasi?",["print()","echo","write","show"],0),
+Z("IP-manzil nima?",["Qurilmaning tarmoqdagi manzili","Parol","Fayl nomi","Dastur"],0)]);
+G("Informatika",9,[
+Z("HTMLda eng katta sarlavha tegi qaysi?",["<h1>","<p>","<a>","<img>"],0),
+Z("Ikkilik 1010 sonining o’nlik ko’rinishi?",["10","8","12","14"],0),
+Z("Pythonda shart operatori qaysi?",["if","for","def","print"],0),
+Z("Elektron jadvalda formula qaysi belgi bilan boshlanadi?",["=","#","@","$"],0)]);
+G("Informatika",10,[
+Z("SQL nima uchun ishlatiladi?",["Ma’lumotlar bazasi bilan ishlash","Rasm chizish","Ovoz yozish","Video tahrirlash"],0),
+Z("CSS ning vazifasi nima?",["Veb-sahifa uslubini berish","Ma’lumotlar bazasi","Operatsion tizim","Antivirus"],0),
+Z("Qaysi parol kuchli hisoblanadi?",["Harf, raqam va belgilar aralashmasi","Ismingiz","12345","Tug’ilgan kuningiz"],0),
+Z("Pythonda matnni butun songa o’tkazuvchi funksiya?",["int()","str()","float()","bool()"],0)]);
+G("Informatika",11,[
+Z("Sun’iy intellekt nima?",["Inson aqlini taqlid qiluvchi tizim","Faqat robot","Elektr tarmog’i","Monitor turi"],0),
+Z("Ma’lumotlar bazasi jadvalidagi qator nima deyiladi?",["Yozuv","Sarlavha","Kalit","Indeks"],0),
+Z("Shifrlash nima uchun kerak?",["Ma’lumotni himoya qilish uchun","Tezlashtirish uchun","Rasm hajmi uchun","Ovoz uchun"],0),
+Z("Qaysi biri bulutli xizmat?",["Google Drive","Notepad","Paint","Kalkulyator"],0)]);
+G("Ingliz tili",6,[
+Z("«I ___ a student.» — to’g’ri variantni tanlang.",["am","is","are","be"],0),
+Z("«Child» so’zining ko’plik shakli?",["children","childs","childes","childen"],0),
+Z("«She ___ to school every day.»",["goes","go","going","gone"],0),
+Z("«Big» so’zining antonimi qaysi?",["small","tall","long","wide"],0)]);
+G("Ingliz tili",7,[
+Z("«Go» fe’lining o’tgan zamon shakli?",["went","goed","gone","going"],0),
+Z("«There ___ two books on the table.»",["are","is","am","be"],0),
+Z("«Good» so’zining qiyosiy darajasi?",["better","gooder","best","more good"],0),
+Z("«I ___ watching TV now.»",["am","is","are","do"],0)]);
+G("Ingliz tili",8,[
+Z("«If it rains, I ___ stay home.»",["will","would have","am","did"],0),
+Z("«Write» fe’lining III shakli (Past Participle)?",["written","wrote","writed","writing"],0),
+Z("«She has lived here ___ 2020.»",["since","for","from","during"],0),
+Z("«The letter was ___ yesterday.»",["written","wrote","write","writing"],0)]);
+G("Ingliz tili",9,[
+Z("«I wish I ___ rich.»",["were","am","will be","have been"],0),
+Z("«Happy» so’zining sinonimi qaysi?",["glad","sad","angry","tired"],0),
+Z("«He said that he ___ tired.»",["was","is","be","are"],0),
+Z("«She doesn’t have ___ money.»",["any","some","a","an"],0)]);
+G("Ingliz tili",10,[
+Z("«By next year, I ___ finished the course.»",["will have","have","had","am"],0),
+Z("«The more you read, the ___ you know.»",["more","most","many","much"],0),
+Z("«They built it.» gapning majhul nisbati qaysi?",["It was built.","It built.","It is build.","It builds."],0),
+Z("«Despite ___ tired, he worked.»",["being","be","been","to be"],0)]);
+G("Ingliz tili",11,[
+Z("«Had I known, I ___ come.»",["would have","will","would","had"],0),
+Z("«Ubiquitous» so’zining ma’nosi?",["Hamma joyda mavjud","Juda kam","Qadimiy","Xavfli"],0),
+Z("«She suggested ___ early.»",["leaving","to leave","leave","left"],0),
+Z("«Break the ice» iborasining ma’nosi?",["Noqulaylikni yo’qotib suhbat boshlash","Muzni sindirish","Tez ketish","Jahli chiqish"],0)]);
+G("Ona tili",6,[
+Z("Narsaning belgisini bildiruvchi so’z turkumi qaysi?",["Sifat","Ot","Fe’l","Son"],0),
+Z("Narsaning miqdorini bildiruvchi so’z turkumi qaysi?",["Son","Sifat","Olmosh","Ravish"],0),
+Z("«Kitob» so’zi qaysi so’z turkumiga kiradi?",["Ot","Fe’l","Sifat","Ravish"],0),
+Z("Ish-harakatni bildiruvchi so’z turkumi qaysi?",["Fe’l","Ot","Sifat","Son"],0)]);
+G("Ona tili",7,[
+Z("Ravish qaysi savollarga javob bo’ladi?",["Qanday? Qachon?","Kim?","Nima?","Nechta?"],0),
+Z("Qaysi so’z bog’lovchi?",["va","kitob","chiroyli","yugurmoq"],0),
+Z("«Uchun» so’zi qaysi so’z turkumiga kiradi?",["Ko’makchi","Ot","Fe’l","Sifat"],0),
+Z("Qaysi so’z undov so’z?",["Voy","Kitob","Katta","Yozmoq"],0)]);
+G("Ona tili",8,[
+Z("Ega qaysi savollarga javob beradi?",["Kim? Nima?","Nima qildi?","Qanday?","Qachon?"],0),
+Z("Kesim qaysi savolga javob beradi?",["Nima qildi?","Kim?","Qaysi?","Nechta?"],0),
+Z("So’roq gap oxiriga qaysi tinish belgisi qo’yiladi?",["?","!",".",","],0),
+Z("Gapda bir xil vazifadagi so’zlar nima deyiladi?",["Uyushiq bo’laklar","Ajratilgan bo’laklar","Kiritma","Murojaat"],0)]);
+G("Ona tili",9,[
+Z("Ikki va undan ortiq sodda gapdan tuzilgan gap nima deyiladi?",["Qo’shma gap","Sodda gap","Ega","Kesim"],0),
+Z("«Alisher Navoiy» qaysi ot turiga kiradi?",["Atoqli ot","Turdosh ot","Jamlovchi ot","Mavhum ot"],0),
+Z("O’zbek tili qaysi tillar oilasiga kiradi?",["Turkiy","Slavyan","German","Roman"],0),
+Z("Hozirgi o’zbek alifbosida nechta unli tovush bor?",["6","5","8","10"],0)]);
+G("Ona tili",10,[
+Z("O’zbek tiliga davlat tili maqomi qaysi yili berilgan?",["1989","1991","1995","2000"],0),
+Z("Frazeologizm nima?",["Turg’un birikma","Yagona so’z","Harf","Tovush"],0),
+Z("Sinonim nima?",["Ma’nodosh so’z","Zid ma’noli so’z","Shakldosh so’z","Eskirgan so’z"],0),
+Z("Antonim nima?",["Zid ma’noli so’z","Ma’nodosh so’z","Shakldosh so’z","Yangi so’z"],0)]);
+G("Ona tili",11,[
+Z("Badiiy uslub asosan qayerda qo’llanadi?",["Badiiy asarlarda","Qonunlarda","Hisobotlarda","Ilmiy maqolalarda"],0),
+Z("Rasmiy uslub qayerda ishlatiladi?",["Rasmiy hujjatlarda","She’rlarda","Hikoyalarda","Dostonlarda"],0),
+Z("Ilmiy uslubning asosiy xususiyati nima?",["Aniqlik va izchillik","Mubolag’a","Qofiya","Obrazlilik"],0),
+Z("Omonim nima?",["Shakldosh so’z","Ma’nodosh so’z","Zid ma’noli so’z","Qisqartma"],0)]);
+G("Adabiyot",6,[
+Z("«Alpomish» qanday asar?",["Xalq dostoni","Roman","Hikoya","Drama"],0),
+Z("Maqol nima?",["Xalq hikmatli so’zi","Roman","Pyesa","Doston"],0),
+Z("«Zumrad va Qimmat» qaysi janrga kiradi?",["Ertak","Roman","Doston","Drama"],0),
+Z("Topishmoq nima?",["Javobi yashirilgan so’z o’yini","Roman","Doston","Maqola"],0)]);
+G("Adabiyot",7,[
+Z("Alisher Navoiyning «Xamsa»si nechta dostondan iborat?",["5","3","7","4"],0),
+Z("Alisher Navoiy qaysi shaharda tug’ilgan?",["Hirot","Samarqand","Buxoro","Toshkent"],0),
+Z("«Boburnoma» qanday asar?",["Xotira (memuar) asari","Roman","Doston","Drama"],0),
+Z("«Qutadg’u bilig» asarining muallifi kim?",["Yusuf Xos Hojib","Alisher Navoiy","Bobur","Ulug’bek"],0)]);
+G("Adabiyot",8,[
+Z("«O’tkan kunlar» romanining muallifi kim?",["Abdulla Qodiriy","Cho’lpon","Oybek","G’afur G’ulom"],0),
+Z("«Kecha va kunduz» romanining muallifi kim?",["Cho’lpon","Abdulla Qodiriy","Oybek","Hamza"],0),
+Z("«Navoiy» romanining muallifi kim?",["Oybek","Cho’lpon","Qodiriy","Fitrat"],0),
+Z("«Netay» hikoyasining muallifi kim?",["G’afur G’ulom","Abdulla Qodiriy","Oybek","Cho’lpon"],0)]);
+G("Adabiyot",9,[
+Z("«Mehrobdan chayon» asarining muallifi kim?",["Abdulla Qodiriy","Abdulla Qahhor","Oybek","Said Ahmad"],0),
+Z("«Sinchalak» asarining muallifi kim?",["Abdulla Qahhor","Abdulla Qodiriy","Cho’lpon","Hamza"],0),
+Z("Erkin Vohidov qaysi janrda ko’proq ijod qilgan?",["She’riyat","Faqat roman","Drama","Ertak"],0),
+Z("«O’zbekiston» davlat madhiyasi so’zlari muallifi kim?",["Abdulla Oripov","Erkin Vohidov","Cho’lpon","Oybek"],0)]);
+G("Adabiyot",10,[
+Z("«Hind ixtilochilari» dramasining muallifi kim?",["Fitrat","Oybek","Qodiriy","Hamza"],0),
+Z("Jadid adabiyotining vakillari kimlar?",["Fitrat va Cho’lpon","Navoiy va Bobur","Atoiy va Lutfiy","Anbar va Uvaysiy"],0),
+Z("«Kecha va kunduz» qaysi adibning romani?",["Cho’lpon","Oybek","Qodiriy","Hamza"],0),
+Z("Lirik asar nimani ifodalaydi?",["Shoirning his-tuyg’ularini","Voqealarni batafsil","Dialoglarni","Hujjatni"],0)]);
+G("Adabiyot",11,[
+Z("Abdulla Qahhor qaysi janrda mashhur?",["Hikoya","Doston","G’azal","Ode"],0),
+Z("Navoiyning «Xamsa»si qaysi tilda yozilgan?",["Eski o’zbek tilida","Arab tilida","Fors tilida","Turk tilida"],0),
+Z("G’azal nima?",["Lirik she’r turi","Roman","Hikoya","Pyesa"],0),
+Z("«Ikki eshik orasi» romanining muallifi kim?",["O’tkir Hoshimov","Abdulla Qahhor","Said Ahmad","Pirimqul Qodirov"],0)]);
 let FANS=Object.keys(QB),MY=[],D=null,PRE={},DK=null,DG="quiz",SQ="",CF=-1,ST=null;
 try{MY=JSON.parse(localStorage.getItem("myq")||"[]");}catch(e){}
 function reload(){for(const k of Object.keys(QB))if(k[0]==="⭐")delete QB[k];for(const m of MY)QB["⭐ "+m.name]=m.qs;FANS=Object.keys(QB);}
@@ -238,12 +758,12 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const rnd=n=>Math.floor(Math.random()*n);
 const hue=s=>{let h=0;for(const c of String(s))h=(h*31+c.charCodeAt(0))%360;return h;};
-const av=n=>`<i class="av" style="--h:${hue(n)}">${esc((n||"?")[0]).toUpperCase()}</i>`;
+const av=(n,b)=>`<i class="av" style="--h:${hue(n)}">${b?"🤖":esc((n||"?")[0]).toUpperCase()}</i>`;
 let room=null,H=null,S=null,me=null,isHost=false,myName="",picked=null,lastQ=-1,endLocal=0,err="",lastKey="",tickN=0,tapN=0,lastSend=0,flushed=false;
 const A=$("#app");
 
 function home(){
-  lastKey="";nav("j");A.className="";
+  lastKey="";nav("j");A.className="";document.body.className="game";
   A.innerHTML=`<div class="hero"><div class="logo">🎮</div><h1>Do’stlar arenasi</h1><p>Kahoot uslubidagi o’yin sayti · ${MAX} kishigacha</p></div>
   <div class="card"><input id="nm" maxlength="16" placeholder="Ismingiz" value="${esc(myName)}">
   <input id="cd" class="pin" inputmode="numeric" maxlength="4" placeholder="PIN kod">
@@ -309,7 +829,7 @@ async function enter(code,host){
   try{r={join:c=>mkRoom(c,host)};}catch(e){}
   if(!r||!window.Peer){err="Ulanib bo’lmadi. Internetni tekshiring.";return home();}
   try{room=await r.join(code);}catch(e){err="O’yin xonasiga ulanib bo’lmadi";return home();}
-  isHost=host;$("#nav").style.display="none";A.className="";
+  isHost=host;$("#nav").style.display="none";A.className="";document.body.className="game";
   room.onPeers(ch=>{
     const m=ch.peers.find(p=>p.isMe&&p.sameTab);if(m)me=m.peer;
     if(H){sync();bc();}
@@ -328,7 +848,7 @@ async function enter(code,host){
 
 /* ---------- host (authoritative) ---------- */
 function hostInit(code){
-  H={code,ph:"lobby",game:PRE.g||"quiz",f:PRE.f||FANS[0],q:-1,N:0,dur:0,r:null,ans:null,goAt:0,to:0,order:[],P:{},endAt:0};
+  H={code,ph:"lobby",game:PRE.g||"quiz",f:PRE.f||FANS[0],q:-1,N:0,dur:0,r:null,ans:null,goAt:0,to:0,bt:[],bn:0,lvl:2,gr:PRE.gr||0,nq:10,tm:0,order:[],P:{},endAt:0};
   room.on("ans",m=>ans(m.peer,m.data));
   sync();bc();
   setInterval(()=>{
@@ -350,10 +870,10 @@ function sync(){
 }
 function bc(){
   const q=H.ph==="q";
-  const d={ph:H.ph,g:H.game,f:H.f,q:H.q,N:H.N,dur:H.dur,max:MAX,code:H.code,
+  const d={ph:H.ph,g:H.game,f:H.f,lvl:H.lvl,gr:H.gr,nq:H.nq,tm:H.tm,q:H.q,N:H.N,dur:H.dur,max:MAX,code:H.code,
     rem:q&&H.game!=="react"?Math.max(0,H.endAt-Date.now()):0,
     r:H.r&&{...H.r,go:!!H.goAt},
-    R:H.order.map(i=>{const x=H.P[i];return{p:i,n:x.n,s:x.s,d:x.a!==null,g:x.g,x:x.x};})};
+    R:H.order.map(i=>{const x=H.P[i];return{p:i,n:x.n,s:x.s,d:x.a!==null,g:x.g,x:x.x,b:x.bot?1:0,st:x.st||0};})};
   if(H.ph==="res")d.c=H.ans;
   room.emit("st",d).catch(()=>{});
 }
@@ -363,8 +883,9 @@ function ans(p,v){
   if(g==="tap"){if(Number.isInteger(v)&&v>=0&&v<=150&&(x.a===null||v>x.a))x.a=v;return;}
   if(x.a!==null)return;
   const sp=()=>500+Math.round(500*Math.max(0,H.endAt-now)/H.dur);
-  if(g==="quiz"){if(!Number.isInteger(v)||v<0||v>3)return;x.a=v;if(v===H.ans)x.g=sp();}
-  else if(g==="math"){if(typeof v!=="number"||!isFinite(v))return;x.a=v;if(v===H.ans)x.g=sp();}
+  const hit=(x,ok)=>{if(ok){x.g=sp();x.st=(x.st||0)+1;x.g+=Math.min(x.st-1,5)*50;}else x.st=0;};
+  if(g==="quiz"){if(!Number.isInteger(v)||v<0||v>3)return;x.a=v;hit(x,v===H.ans);}
+  else if(g==="math"){if(typeof v!=="number"||!isFinite(v))return;x.a=v;hit(x,v===H.ans);}
   else{
     if(!H.goAt){x.a=-1;x.g=-100;x.x="erta ❌";}
     else{const rt=now-H.goAt;x.a=rt;x.g=Math.max(50,1000-rt*2);x.x=rt+" ms";}
@@ -373,9 +894,10 @@ function ans(p,v){
   if(H.order.every(k=>H.P[k].a!==null))fin();else bc();
 }
 function fin(){
-  clearTimeout(H.to);
+  clearTimeout(H.to);H.bt.forEach(clearTimeout);H.bt=[];
   for(const k of H.order){
     const x=H.P[k];
+    if(x.a===null&&(H.game==="quiz"||H.game==="math"))x.st=0;
     if(H.game==="tap"){const n=x.a||0;x.g=n*10;x.s+=x.g;x.x=n+" bosish";}
     else if(H.game==="react"&&x.a===null)x.x="bosmadi";
   }
@@ -383,17 +905,24 @@ function fin(){
 }
 const shuf=a=>a.sort(()=>Math.random()-.5);
 const mix=q=>{const ix=shuf([0,1,2,3]);return{q:q.q,o:ix.map(j=>q.o[j]),c:ix.indexOf(q.c),t:q.t};};
+let SEEN=new Set();
+try{SEEN=new Set(JSON.parse(localStorage.getItem("seenq")||"[]"));}catch(e){}
+function pickFrom(all,n,gr){
+  const rank=q=>gr?(q.gr===gr?0:q.gr?Math.abs(q.gr-gr):1.5):0;
+  const order=a=>shuf([...a]).sort((x,y)=>rank(x)-rank(y));
+  let ch=order(all.filter(q=>!SEEN.has(q.q))).slice(0,n);
+  if(ch.length<n){
+    all.forEach(q=>SEEN.delete(q.q));
+    const got=new Set(ch.map(q=>q.q));
+    ch=ch.concat(order(all.filter(q=>!got.has(q.q)))).slice(0,n);
+  }
+  ch.forEach(q=>SEEN.add(q.q));
+  try{localStorage.setItem("seenq",JSON.stringify([...SEEN].slice(-700)));}catch(e){}
+  return shuf(ch).map(mix);
+}
 function pickQ(){
-  const bank=QB[H.f],n=Math.min(8,bank.length);
-  H.seen=H.seen||{};
-  const seen=H.seen[H.f]||(H.seen[H.f]=new Set());
-  let ids=shuf(bank.map((_,i)=>i).filter(i=>!seen.has(i)));
-  if(ids.length<n){
-    const rest=shuf(bank.map((_,i)=>i).filter(i=>!ids.includes(i)));
-    seen.clear();ids=ids.concat(rest).slice(0,n);
-  }else ids=ids.slice(0,n);
-  ids.forEach(i=>seen.add(i));
-  return ids.map(i=>mix(bank[i]));
+  const all=H.f===MIXK?[].concat(...Object.keys(QB).map(k=>QB[k])):QB[H.f];
+  return pickFrom(all,Math.min(H.nq||10,all.length),H.gr);
 }
 function start(){
   if(H.game==="quiz")H.qs=pickQ();
@@ -401,10 +930,10 @@ function start(){
 }
 function next(){
   if(H.q+1>=H.N){H.ph="end";bc();return;}
-  H.q++;H.ph="q";clearTimeout(H.to);H.goAt=0;
+  H.q++;H.ph="q";clearTimeout(H.to);H.goAt=0;H.bt.forEach(clearTimeout);H.bt=[];
   for(const k of H.order)Object.assign(H.P[k],{a:null,g:0,x:""});
   const g=H.game;
-  if(g==="quiz"){const q=H.qs[H.q];H.r={t:"quiz",q:q.q,o:q.o};H.ans=q.c;H.dur=(q.t||15)*1000;}
+  if(g==="quiz"){const q=H.qs[H.q];H.r={t:"quiz",q:q.q,o:q.o};H.ans=q.c;H.dur=(H.tm||q.t||15)*1000;}
   else if(g==="math"){
     const o=["+","−","×"][rnd(3)];let a,b,v;
     if(o==="×"){a=2+rnd(11);b=2+rnd(11);v=a*b;}
@@ -413,51 +942,79 @@ function next(){
   }
   else if(g==="react"){
     H.r={t:"react"};H.dur=0;H.ans=null;
-    H.to=setTimeout(()=>{if(H.ph==="q"){H.goAt=Date.now();bc();}},2000+Math.random()*3500);
+    H.to=setTimeout(()=>{if(H.ph==="q"){H.goAt=Date.now();bc();botReact();}},2000+Math.random()*3500);
   }
   else{H.r={t:"tap"};H.dur=10000;H.ans=null;}
   H.endAt=Date.now()+H.dur;
+  botPlan();
   bc();
 }
+const BN=["Robo-Ali","Bot Vali","Mega Bot","Aqlli Bot","Tezkor Bot","Zukko Bot"];
+function botPlan(){
+  const g=H.game,sk={1:.5,2:.72,3:.9}[H.lvl]||.72,q=H.q;
+  for(const k of H.order){
+    if(!H.P[k].bot)continue;
+    if(g==="quiz"||g==="math"){
+      H.bt.push(setTimeout(()=>{
+        if(H.ph!=="q"||H.q!==q)return;
+        const ok=Math.random()<sk;
+        if(g==="quiz")ans(k,ok?H.ans:(H.ans+1+rnd(3))%4);
+        else ans(k,ok?H.ans:H.ans+(rnd(2)?1:-1)*(1+rnd(9)));
+      },1500+Math.random()*H.dur*.6));
+    }else if(g==="tap"){
+      H.bt.push(setTimeout(()=>{if(H.ph==="q"&&H.q===q)ans(k,Math.round((30+rnd(30))*(.6+sk*.5)));},H.dur-300));
+    }
+  }
+}
+function botReact(){
+  const sk={1:.5,2:.72,3:.9}[H.lvl]||.72,q=H.q;
+  for(const k of H.order){
+    if(!H.P[k].bot)continue;
+    H.bt.push(setTimeout(()=>{if(H.ph==="q"&&H.q===q)ans(k,1);},250+Math.random()*(900-500*sk)));
+  }
+}
 function again(){
-  for(const k of H.order)Object.assign(H.P[k],{s:0,a:null,g:0,x:""});
+  for(const k of H.order)Object.assign(H.P[k],{s:0,a:null,g:0,x:"",st:0});
   H.ph="lobby";H.q=-1;bc();
 }
 
 /* ---------- views ---------- */
 function board(showG){
   const R=[...S.R].sort((a,b)=>b.s-a.s),md=["🥇","🥈","🥉"];
-  return "<ol>"+R.map((r,i)=>`<li class="${r.p===me?"me":""}"><span>${md[i]||i+1}</span>${av(r.n)}<span class="n">${esc(r.n)}</span>${showG&&r.g?`<span class="g">${r.g>0?"+":""}${r.g}</span>`:""}<span>${r.s}</span></li>`).join("")+"</ol>";
+  return "<ol>"+R.map((r,i)=>`<li class="${r.p===me?"me":""}"><span>${md[i]||i+1}</span>${av(r.n,r.b)}<span class="n">${esc(r.n)}</span>${showG&&r.g?`<span class="g">${r.g>0?"+":""}${r.g}</span>`:""}<span>${r.s}</span></li>`).join("")+"</ol>";
 }
 function rmsg(m){
   const t=S.r.t;
-  if(t==="quiz"||t==="math")return m.g>0?`To’g’ri! +${m.g} 🎉`:(m.d?"Noto’g’ri ❌":"Vaqt tugadi ⏰");
+  if(t==="quiz"||t==="math")return m.g>0?`To’g’ri! +${m.g} 🎉${m.st>1?` 🔥${m.st}`:""}`:(m.d?"Noto’g’ri ❌":"Vaqt tugadi ⏰");
   if(t==="react")return m.x==="erta ❌"?"Erta bosding ❌ −100":m.d?`${m.x} · +${m.g} ⚡`:"Bosmading";
   return `${m.x} · +${m.g} 🔥`;
 }
 function draw(){
   if(!S){A.innerHTML=`<div class="hero"><div class="logo">⏳</div><h2>Host kutilmoqda…</h2></div>`;return;}
   const mine=S.R.find(r=>r.p===me);
-  const key=[S.ph,S.q,picked,S.r&&S.r.go?1:0,mine?1:0,S.ph==="lobby"?S.g+S.f+S.R.map(r=>r.n).join(","):""].join("|");
+  const key=[S.ph,S.q,picked,S.r&&S.r.go?1:0,mine?1:0,S.ph==="lobby"?S.g+S.f+S.lvl+S.gr+S.nq+S.tm+S.R.map(r=>r.n).join(","):""].join("|");
   if(key!==lastKey){
     lastKey=key;
     if(!mine&&S.R.length>=S.max){A.innerHTML=`<div class="hero"><div class="logo">🚫</div><h2>O’yin to’lgan</h2><p>Bu xonada ${S.max} tagacha o’yinchi bo’ladi.</p></div>`;return;}
-    A.innerHTML=view(mine||{});
+    A.innerHTML=view(mine||{});if(S.ph==="end")setTimeout(confetti,150);
+    if(S.ph==="res")snd((mine||{}).g>0?"ok":"no");else if(S.ph==="end")snd("win");else if(S.ph==="q"&&S.r.t==="react"&&S.r.go)snd("go");
   }
   const left=Math.max(0,endLocal-Date.now());
   const t=$("#tm");if(t)t.textContent=Math.ceil(left/1000);
   const b=$("#tbi");if(b&&S.dur)b.style.width=(100*left/S.dur)+"%";
+  const rf=$("#rf");if(rf&&S.dur)rf.style.strokeDashoffset=119.4*(1-left/S.dur);
   const c=$("#cnt");if(c)c.textContent=S.R.filter(r=>r.d).length+"/"+S.R.length;
   const k=$("#tc");if(k)k.textContent=tapN;
 }
 function view(mine){
   const gm=GAMES.find(x=>x.id===S.g)||GAMES[0];
   if(S.ph==="lobby")return `<div class="card center"><small>O’yin kodi</small><div class="code">${esc(S.code)}</div><small>Do’stlaring shu kodni kiritadi · ${S.R.length}/${S.max}</small></div>
-  <div class="plist">${S.R.map(r=>`<div class="pl">${av(r.n)}<span>${esc(r.n)}</span></div>`).join("")}</div>
-  ${isHost?`<h3>O’yinni tanla</h3><div class="games">${GAMES.map(x=>`<button class="gm ${x.id===S.g?"on":""}" data-a="game" data-i="${x.id}"><b>${x.ic}</b><span>${x.n}</span><small>${x.d}</small></button>`).join("")}</div>
-  ${S.g==="quiz"?`<div class="chips">${FANS.map(f=>`<button class="chip ${f===S.f?"on":""}" data-a="fan" data-i="${esc(f)}">${esc(f)}</button>`).join("")}</div>`:""}
-  <button class="btn big" data-a="go">Boshlash 🚀</button>`
-  :`<div class="card center"><b>${gm.ic} ${gm.n}${S.g==="quiz"?" · "+esc(S.f):""}</b><small>Host boshlashini kuting…</small></div>`}`;
+  <div class="plist">${S.R.map(r=>`<div class="pl">${av(r.n,r.b)}<span>${esc(r.n)}</span></div>`).join("")}</div>
+  ${isHost?`<div class="card"><b>🤖 Botlar bilan o’ynash</b><div class="row"><button class="chip" data-a="bot">➕ Bot qo’shish</button><button class="chip" data-a="botx">➖ Olib tashlash</button></div><div class="chips">${[["Oson",1],["O’rta",2],["Qiyin",3]].map(l=>`<button class="chip ${S.lvl===l[1]?"on":""}" data-a="lvl" data-i="${l[1]}">${l[0]}</button>`).join("")}</div></div>
+  <h3>O’yinni tanla</h3><div class="games">${GAMES.map(x=>`<button class="gm ${x.id===S.g?"on":""}" data-a="game" data-i="${x.id}"><b>${x.ic}</b><span>${x.n}</span><small>${x.d}</small></button>`).join("")}</div>
+  ${S.g==="quiz"?`<div class="chips">${[MIXK,...FANS].map(f=>`<button class="chip ${f===S.f?"on":""}" data-a="fan" data-i="${esc(f)}">${esc(f)}</button>`).join("")}</div>`:""}
+  ${S.g==="quiz"?`<h3>Sinf</h3><div class="chips">${[0,6,7,8,9,10,11].map(n=>`<button class="chip ${S.gr===n?"on":""}" data-a="gr" data-i="${n}">${n?n+"-sinf":"Hammasi"}</button>`).join("")}</div>`:""}${S.g==="quiz"?`<h3>Savollar soni</h3><div class="chips">${[5,10,15,20].map(n=>`<button class="chip ${S.nq===n?"on":""}" data-a="nq" data-i="${n}">${n}</button>`).join("")}</div><h3>Vaqt (soniya)</h3><div class="chips">${[[0,"Standart"],[10,"10"],[20,"20"],[30,"30"]].map(t=>`<button class="chip ${S.tm===t[0]?"on":""}" data-a="tm" data-i="${t[0]}">${t[1]}</button>`).join("")}</div>`:""}<button class="btn big" data-a="go">Boshlash 🚀</button>`
+  :`<div class="card center"><b>${gm.ic} ${gm.n}${S.g==="quiz"?" · "+esc(S.f)+(S.gr?" · "+S.gr+"-sinf":""):""}</b><small>Host boshlashini kuting…</small></div>`}`;
   if(S.ph==="end"){
     const w=[...S.R].sort((a,b)=>b.s-a.s)[0];
     return `<div class="hero"><div class="logo">🏆</div><h1>${esc(w?w.n:"-")} g’olib!</h1></div>${pod()}${board(false)}
@@ -470,7 +1027,7 @@ function view(mine){
       let cl="o"+i;
       if(res&&i!==S.c)cl+=" dim";else if(!res&&picked!==null&&i!==picked)cl+=" dim";
       if(picked===i)cl+=" sel";
-      return `<button class="${cl}" data-a="pick" data-i="${i}" ${res||picked!==null?"disabled":""}>${SH[i]} ${esc(t)}${res&&i===S.c?" ✓":""}</button>`;
+      return `<button class="${cl}" data-a="pick" data-i="${i}" ${res||picked!==null?"disabled":""}><i class="sh2">${SH[i]}</i><span>${esc(t)}</span>${res&&i===S.c?" ✓":""}</button>`;
     }).join("")}</div>`;
   }else if(r.t==="math"){
     body=`<div class="q big">${esc(r.e)} = ?</div>`+(res?`<p class="msg">Javob: ${S.c}</p>`:picked===null?`<div class="row"><input id="ma" inputmode="numeric" placeholder="Javobingiz"><button class="btn" data-a="sub">Yubor</button></div>`:`<p class="msg">Yuborildi ✓ (${esc(picked)})</p>`);
@@ -480,8 +1037,21 @@ function view(mine){
     body=res?"":`<button class="tapb" data-a="tap">👆<span id="tc">0</span></button>`;
   }
   return `<div class="tb"><i id="tbi"></i></div>
-  <div class="bar"><span>${gm.ic} ${S.q+1}/${S.N}</span>${S.dur&&!res?`<span class="tm" id="tm"></span>`:"<span></span>"}<span>${res?"":"✔ <b id=\"cnt\"></b>"}</span></div>
-  ${body}${res?`<p class="msg">${rmsg(mine)}</p>${board(true)}${isHost?`<button class="btn big" data-a="go">${S.q+1>=S.N?"Natijalar 🏁":"Keyingi ➜"}</button>`:""}`:""}`;
+  <div class="bar"><span>${gm.ic} ${S.q+1}/${S.N}</span>${S.dur&&!res?`<span class="ring"><svg viewBox="0 0 44 44"><circle class="rb" cx="22" cy="22" r="19"/><circle class="rf" id="rf" cx="22" cy="22" r="19"/></svg><b id="tm"></b></span>`:"<span></span>"}<span>${res?"":"✔ <b id=\"cnt\"></b>"}</span></div>
+  ${body}${res?`<p class="msg ${mine.g>0?"ok":"no"}">${rmsg(mine)}</p>${board(true)}${isHost?`<button class="btn big" data-a="go">${S.q+1>=S.N?"Natijalar 🏁":"Keyingi ➜"}</button>`:""}`:""}`;
+}
+function confetti(){
+  const c=document.createElement("canvas");
+  c.style.cssText="position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:9";
+  c.width=innerWidth;c.height=innerHeight;document.body.appendChild(c);
+  const x=c.getContext("2d"),cols=["#c8707a","#6a95c9","#c99d45","#6fa881","#a389b8"];
+  const ps=Array.from({length:110},()=>({x:Math.random()*c.width,y:-20-Math.random()*c.height*.5,w:6+Math.random()*6,h:8+Math.random()*8,vy:2+Math.random()*3,vx:-1+Math.random()*2,r:Math.random()*6,vr:-.2+Math.random()*.4,c:cols[rnd(5)]}));
+  let t=0;
+  (function f(){
+    x.clearRect(0,0,c.width,c.height);
+    ps.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.c;x.fillRect(-p.w/2,-p.h/2,p.w,p.h);x.restore();});
+    if(++t<260)requestAnimationFrame(f);else c.remove();
+  })();
 }
 function send(v){room.emit("ans",v).catch(()=>{});}
 function sub(){
@@ -499,9 +1069,15 @@ A.onclick=e=>{
     err="";enter(c,false);
   }
   else if(a==="game"&&H&&H.ph==="lobby"&&GAMES.some(x=>x.id===i)){H.game=i;bc();}
-  else if(a==="fan"&&H&&H.ph==="lobby"&&QB[i]){H.f=i;bc();}
+  else if(a==="fan"&&H&&H.ph==="lobby"&&(QB[i]||i===MIXK)){H.f=i;bc();}
+  else if(a==="bot"&&H&&H.ph==="lobby"&&H.order.length<MAX){const id="bot"+(++H.bn);H.P[id]={n:BN[(H.bn-1)%BN.length],s:0,a:null,g:0,x:"",bot:true};H.order.push(id);bc();}
+  else if(a==="botx"&&H&&H.ph==="lobby"){const id=[...H.order].reverse().find(k=>H.P[k].bot);if(id){H.order=H.order.filter(k=>k!==id);delete H.P[id];bc();}}
+  else if(a==="lvl"&&H&&H.ph==="lobby"){H.lvl=+i;bc();}
+  else if(a==="gr"&&H&&H.ph==="lobby"){H.gr=+i;bc();}
+  else if(a==="nq"&&H&&H.ph==="lobby"){H.nq=+i;bc();}
+  else if(a==="tm"&&H&&H.ph==="lobby"){H.tm=+i;bc();}
   else if(a==="go"&&H){if(H.ph==="lobby")start();else next();}
-  else if(["nv","cat","kd","gd","dback","study","host","sp","sn","sretry"].includes(a))DA(a,i);
+  else if(["nv","cat","kd","gd","dback","study","host","sp","sn","sretry","sg"].includes(a))DA(a,i);
   else if(["ed","back","new","edit","del","list","addq","rm","save"].includes(a))EA(a,i);
   else if(a==="again"&&H)again();
   else if(a==="pick"&&S&&S.ph==="q"&&picked===null){picked=+i;send(picked);draw();}
@@ -515,7 +1091,7 @@ A.onclick=e=>{
 A.onkeydown=e=>{if(e.key==="Enter"&&e.target.id==="ma")sub();};
 const blank=()=>({q:"",o:["","","",""],c:0,t:15});
 function editor(){
-  lastKey="";nav("m");A.className="";
+  lastKey="";nav("m");A.className="";document.body.className="";
   if(!D){
     A.innerHTML=`<div class="bar"><button class="chip" data-a="back">← Orqaga</button><b>📝 Mening kvizlarim</b><span></span></div>
     ${MY.map((m,k)=>`<div class="card"><b>${esc(m.name)}</b><small>${m.qs.length} ta savol</small><div class="row"><button class="chip" data-a="edit" data-i="${k}">✏️ Tahrirlash</button><button class="chip" data-a="del" data-i="${k}">🗑 O’chirish</button></div></div>`).join("")||`<p class="msg">Hali kviz yo’q</p>`}
@@ -557,7 +1133,7 @@ A.oninput=e=>{
 };
 function pod(){
   const R=[...S.R].sort((a,b)=>b.s-a.s),hs=[190,150,120];
-  return `<div class="pod">${[1,0,2].filter(i=>R[i]).map(i=>`<div class="pd" style="height:${hs[i]}px">${["🥇","🥈","🥉"][i]}${av(R[i].n)}<b>${esc(R[i].n)}</b><span>${R[i].s}</span></div>`).join("")}</div>`;
+  return `<div class="pod">${[1,0,2].filter(i=>R[i]).map(i=>`<div class="pd" style="height:${hs[i]}px">${["🥇","🥈","🥉"][i]}${av(R[i].n,R[i].b)}<b>${esc(R[i].n)}</b><span>${R[i].s}</span></div>`).join("")}</div>`;
 }
 setInterval(()=>{
   if(S&&S.ph==="q"){
@@ -566,14 +1142,14 @@ setInterval(()=>{
   }
 },250);
 /* ---------- Kahoot-uslubidagi sayt: kashf etish, o'rganish ---------- */
-const ICON={"Matematika":"➗","Tarix":"🏺","Umumiy bilim":"💡","Geografiya":"🗺️","Biologiya":"🧬","Fizika":"⚛️","Informatika":"💻","Rus tili":"🇷🇺","Ingliz tili":"🇬🇧","Nemis tili":"🇩🇪","Fransuz tili":"🇫🇷","Ispan tili":"🇪🇸"};
+const ICON={"Matematika":"➗","Tarix":"🏺","Umumiy bilim":"💡","Geografiya":"🗺️","Biologiya":"🧬","Fizika":"⚛️","Informatika":"💻","Kimyo":"🧪","Ona tili":"✍️","Adabiyot":"📖","Rus tili":"🇷🇺","Ingliz tili":"🇬🇧","Nemis tili":"🇩🇪","Fransuz tili":"🇫🇷","Ispan tili":"🇪🇸"};
 const CATS=[
-{n:"Matematika",ic:"➕",c:["#c8707a","#9e4a55"],k:["Matematika"]},
-{n:"Fan va texnika",ic:"🔬",c:["#6a9fc9","#476f9a"],k:["Fizika","Biologiya","Informatika"]},
-{n:"Tillar",ic:"🔤",c:["#cfa24f","#a67a35"],k:["Rus tili","Ingliz tili","Nemis tili","Fransuz tili","Ispan tili"]},
-{n:"Geografiya",ic:"🌍",c:["#6fa881","#4a7d5c"],k:["Geografiya"]},
-{n:"Ijtimoiy fanlar",ic:"🏛️",c:["#c98a6a","#9c6246"],k:["Tarix","Umumiy bilim"]}];
-const MYC={n:"Mening kvizlarim",ic:"⭐",c:["#a389b8","#76609a"]};
+{n:"Matematika",ic:"➕",c:["#e8475f","#a8142f"],k:["Matematika"]},
+{n:"Fan va texnika",ic:"🔬",c:["#4dbbff","#1a6fd0"],k:["Fizika","Kimyo","Biologiya","Informatika"]},
+{n:"Tillar",ic:"🔤",c:["#f7c548","#d89e00"],k:["Ona tili","Adabiyot","Rus tili","Ingliz tili","Nemis tili","Fransuz tili","Ispan tili"]},
+{n:"Geografiya",ic:"🌍",c:["#4cb04a","#1f6e12"],k:["Geografiya"]},
+{n:"Ijtimoiy fanlar",ic:"🏛️",c:["#f08a5d","#c0502a"],k:["Tarix","Umumiy bilim"]}];
+const MYC={n:"Mening kvizlarim",ic:"⭐",c:["#a36bd6","#6a35a8"]};
 const NAVS=[["d","🧭","Kashf etish"],["s","🎓","O’rganish"],["p","📺","Taqdim etish"],["m","🖊","Yaratish"],["j","🎲","Qo’shilish"]];
 const myKeys=()=>Object.keys(QB).filter(k=>k[0]==="⭐");
 const catKeys=i=>i===5?myKeys():CATS[i].k.filter(k=>QB[k]);
@@ -590,57 +1166,60 @@ $("#nav").onclick=e=>{const b=e.target.closest("[data-a]");if(b)DA(b.dataset.a,b
 $("#nav").oninput=e=>{if(e.target.id==="sq"){SQ=e.target.value;CF=-1;discover();}};
 function kcard(k,a){
   const c=catOf(k).c;
-  return `<button class="kc" style="--c1:${c[0]};--c2:${c[1]}" data-a="${a}" data-i="${esc(k)}"><div class="kt"><span>🎮 Arena</span><span>Bepul</span></div><div class="ki">${ICON[k]||"⭐"}</div><div class="kn">${esc(nm_(k))}</div><div class="ks">📋 ${QB[k].length} ta savol</div></button>`;
+  return `<button class="kc" style="--c1:${c[0]};--c2:${c[1]}" data-a="${a}" data-i="${esc(k)}"><div class="kt"><span>🎮 Arena</span><span>Bepul</span></div><div class="ki">${ICON[k]||"⭐"}</div><div class="kn">${esc(nm_(k))}</div><div class="ks">Arena ✔ · ${QB[k].length} ta savol</div></button>`;
 }
 function gcard(g){
-  return `<button class="kc" style="--c1:#6f8fbd;--c2:#8a7fb3" data-a="gd" data-i="${g.id}"><div class="kt"><span>🎮 Arena</span><span>Bepul</span></div><div class="ki">${g.ic}</div><div class="kn">${g.n}</div><div class="ks">${g.d}</div></button>`;
+  return `<button class="kc" style="--c1:#864cbf;--c2:#46178f" data-a="gd" data-i="${g.id}"><div class="kt"><span>🎮 Arena</span><span>Bepul</span></div><div class="ki">${g.ic}</div><div class="kn">${g.n}</div><div class="ks">${g.d}</div></button>`;
 }
 function ccard(c,i){return `<button class="cat" style="--c1:${c.c[0]};--c2:${c.c[1]}" data-a="cat" data-i="${i}"><b>${c.n}</b><span>${c.ic}</span></button>`;}
 function discover(){
-  nav("d");lastKey="";A.className="wide";
+  nav("d");lastKey="";A.className="wide";document.body.className="";
   const all=Object.keys(QB),sq=SQ.trim().toLowerCase();
-  const row=(t,h)=>`<h3>${t}</h3><div class="hs">${h}</div>`;
+  const row=(t,h,p)=>p?`<h3>${t}</h3><div class="hs">${h}</div>`:`<div class="band"><h3>${t}</h3><div class="hs">${h}</div></div>`;
   if(sq||CF>=0){
     const ks=sq?all.filter(k=>k.toLowerCase().includes(sq)||QB[k].some(x=>x.q.toLowerCase().includes(sq))):catKeys(CF);
     A.innerHTML=`<button class="chip" data-a="nv" data-i="d">← Hammasi</button><h3>${sq?"Qidiruv natijalari":(CF===5?MYC:CATS[CF]).n}</h3>`+(ks.length?`<div class="grid">${ks.map(k=>kcard(k,"kd")).join("")}</div>`:`<p class="msg">Hech narsa topilmadi</p>`);
     return;
   }
-  const langs=CATS[2].k.filter(k=>QB[k]),mk=myKeys();
-  A.innerHTML=row("Kategoriyalar bo’yicha",CATS.map(ccard).join("")+(mk.length?ccard(MYC,5):""))+
+  const langs=CATS[2].k.filter(k=>QB[k]&&k!=="Adabiyot"),mk=myKeys();
+  A.innerHTML=row("Kategoriyalar bo’yicha",CATS.map(ccard).join("")+(mk.length?ccard(MYC,5):""),1)+
   `<div class="ban">
-  <div class="bn" style="--c1:#3b5580;--c2:#5a7bab"><h2>📱 Ekran vaqtini o’rganish vaqtiga aylantiring</h2><p>Tez hisoblash poygasida do’stlar bilan bellashing</p><button class="chip w" data-a="gd" data-i="math">Hisob o’yinini ochish</button></div>
-  <div class="bn" style="--c1:#55507f;--c2:#7a72a8"><h2>🌐 Yangi tilni qiziqarli o’rganing</h2><p>Rus, ingliz, nemis, fransuz va ispan tillari</p><button class="chip w" data-a="cat" data-i="2">Tilni tanlang</button></div></div>`+
+  <div class="bn" data-e="🧮" style="--c1:#0d2a6b;--c2:#1c4fb8"><h2>📱 Ekran vaqtini o’rganish vaqtiga aylantiring</h2><p>Tez hisoblash poygasida do’stlar bilan bellashing</p><button class="chip w" data-a="gd" data-i="math">Hisob o’yinini ochish</button></div>
+  <div class="bn" data-e="🌐" style="--c1:#46178f;--c2:#864cbf"><h2>🌐 Yangi tilni qiziqarli o’rganing</h2><p>Rus, ingliz, nemis, fransuz va ispan tillari</p><button class="chip w" data-a="cat" data-i="2">Tilni tanlang</button></div></div>`+
   row("Mustaqil o’rganish uchun tayyor kvizlar",all.map(k=>kcard(k,"kd")).join(""))+
   row("Do’stlar va oila bilan o’ynash uchun",GAMES.map(gcard).join(""))+
-  row("Tillarni o’rganish",langs.map((k,i)=>`<button class="lc" style="--c1:hsl(${i*65} 35% 45%);--c2:hsl(${i*65+40} 35% 30%)" data-a="kd" data-i="${esc(k)}"><span>${ICON[k]}</span><b>${k} o’rganing</b></button>`).join(""))+
+  row("Tillarni o’rganish",langs.map((k,i)=>`<button class="lc" style="--c1:hsl(${i*65} 60% 45%);--c2:hsl(${i*65+40} 60% 30%)" data-a="kd" data-i="${esc(k)}"><span>${ICON[k]}</span><b>${k} o’rganing</b></button>`).join(""))+
   (mk.length?row("Mening kvizlarim",mk.map(k=>kcard(k,"kd")).join("")):"");
 }
 function studyList(){
-  nav("s");lastKey="";A.className="wide";
+  nav("s");lastKey="";A.className="wide";document.body.className="";
   A.innerHTML=`<h3>🎓 Mustaqil o’rganish</h3><small>Kvizni tanlang va o’z tezligingizda mashq qiling</small><div class="grid">${Object.keys(QB).map(k=>kcard(k,"study")).join("")}</div>`;
 }
 function detail(k,g){
-  DK=k;DG=g||"quiz";nav("d");lastKey="";A.className="";
+  DK=k;DG=g||"quiz";nav("d");lastKey="";A.className="";document.body.className="";
   const gm=GAMES.find(x=>x.id===DG);
   A.innerHTML=`<div class="bar"><button class="chip" data-a="dback">← Orqaga</button><span></span><span></span></div>
   <div class="card center"><div class="logo">${k?ICON[k]||"⭐":gm.ic}</div><h1>${esc(k?nm_(k):gm.n)}</h1><small>${k?QB[k].length+" ta savol · Bepul":gm.d}</small></div>
+  ${k||DG==="quiz"?`<div class="card"><b>🎒 Sinfni tanlang</b><div class="chips">${[0,6,7,8,9,10,11].map(n=>`<button class="chip ${SG===n?"on":""}" data-a="sg" data-i="${n}">${n?n+"-sinf":"Hammasi"}</button>`).join("")}</div></div>`:""}
   ${k?`<button class="btn big" data-a="study" data-i="${esc(k)}">🎓 Mustaqil o’rganish</button>`:""}
   <div class="card"><b>📺 Do’stlar bilan o’ynash</b><input id="nm" maxlength="16" placeholder="Ismingiz" value="${esc(myName)}"><button class="btn" data-a="host">Xona yaratish</button></div><p class="e">${esc(err)}</p>`;
 }
 function study(k){
-  ST={k,qs:shuf([...QB[k]]).map(mix),i:0,sc:0,pk:null,wr:[]};stq();
+  ST={k,qs:pickFrom(QB[k],Math.min(10,QB[k].length),SG),i:0,sc:0,pk:null,wr:[]};stq();
 }
 function stq(){
-  nav("s");lastKey="";A.className="";
+  nav("s");lastKey="";A.className="";document.body.className="game";
   if(ST.i>=ST.qs.length){
-    A.innerHTML=`<div class="hero"><div class="logo">${ST.sc>=ST.qs.length*.7?"🏆":"👍"}</div><h1>${ST.sc}/${ST.qs.length}</h1><p>To’g’ri javoblar</p></div>
+    let rec=0;
+    try{const k2="rec|"+ST.k+"|"+SG,p=Math.round(100*ST.sc/ST.qs.length);rec=+localStorage.getItem(k2)||0;if(!ST.rt){rec=Math.max(rec,p);localStorage.setItem(k2,rec);}}catch(e){}
+    A.innerHTML=`<div class="hero"><div class="logo">${ST.sc>=ST.qs.length*.7?"🏆":"👍"}</div><h1>${ST.sc}/${ST.qs.length}</h1><p>To’g’ri javoblar · 🏅 Rekord: ${rec}%</p></div>
     ${ST.wr.length?`<button class="btn big" data-a="sretry">Xatolarni takrorlash (${ST.wr.length})</button>`:""}
     <button class="btn alt big" data-a="study" data-i="${esc(ST.k)}">Qaytadan</button><button class="chip" style="width:100%;margin-top:10px" data-a="dback">Bosh sahifa</button>`;
     return;
   }
   const q=ST.qs[ST.i],res=ST.pk!==null;
   A.innerHTML=`<div class="tb"><i style="width:${100*ST.i/ST.qs.length}%"></i></div><div class="bar"><span>${ST.i+1}/${ST.qs.length}</span><span>⭐ ${ST.sc}</span></div>
-  <div class="q">${esc(q.q)}</div><div class="opts">${q.o.map((t,j)=>`<button class="o${j}${res&&j!==q.c?" dim":""}${ST.pk===j?" sel":""}" data-a="sp" data-i="${j}" ${res?"disabled":""}>${SH[j]} ${esc(t)}${res&&j===q.c?" ✓":""}</button>`).join("")}</div>
+  <div class="q">${esc(q.q)}</div><div class="opts">${q.o.map((t,j)=>`<button class="o${j}${res&&j!==q.c?" dim":""}${ST.pk===j?" sel":""}" data-a="sp" data-i="${j}" ${res?"disabled":""}><i class="sh2">${SH[j]}</i><span>${esc(t)}</span>${res&&j===q.c?" ✓":""}</button>`).join("")}</div>
   ${res?`<p class="msg">${ST.pk===q.c?"To’g’ri! 🎉":"Noto’g’ri ❌"}</p><button class="btn big" data-a="sn">Davom etish ➜</button>`:""}`;
 }
 function DA(a,i){
@@ -655,11 +1234,12 @@ function DA(a,i){
   else if(a==="kd")detail(i);
   else if(a==="gd")detail(null,i);
   else if(a==="dback"){CF=-1;SQ="";const s=$("#sq");if(s)s.value="";discover();}
+  else if(a==="sg"){SG=+i;detail(DK,DG);}
   else if(a==="study")study(i);
   else if(a==="host"){
     const n=($("#nm").value||"").trim();
     if(!n){myName="";err="Avval ismingizni yozing";return detail(DK,DG);}
-    PRE={f:DK||undefined,g:DG};enter(String(1000+rnd(9000)),true);
+    PRE={f:DK||undefined,g:DG,gr:SG};enter(String(1000+rnd(9000)),true);
   }
   else if(a==="sp"&&ST&&ST.pk===null){
     const q=ST.qs[ST.i];ST.pk=+i;
@@ -667,7 +1247,25 @@ function DA(a,i){
     stq();
   }
   else if(a==="sn"&&ST){ST.i++;ST.pk=null;stq();}
-  else if(a==="sretry"&&ST){ST.qs=ST.wr;ST.wr=[];ST.i=0;ST.sc=0;ST.pk=null;stq();}
+  else if(a==="sretry"&&ST){ST.rt=1;ST.qs=ST.wr;ST.wr=[];ST.i=0;ST.sc=0;ST.pk=null;stq();}
 }
+let SND=true,AC=null;
+function tone(f,d,t,v,at){
+  try{
+    AC=AC||new (window.AudioContext||window.webkitAudioContext)();
+    const o=AC.createOscillator(),g=AC.createGain(),T=AC.currentTime+(at||0);
+    o.type=t||"sine";o.frequency.value=f;o.connect(g);g.connect(AC.destination);
+    g.gain.setValueAtTime(v||.15,T);g.gain.exponentialRampToValueAtTime(.001,T+d);
+    o.start(T);o.stop(T+d);
+  }catch(e){}
+}
+const SFX={
+  ok:()=>{tone(660,.12,"triangle",.2);tone(880,.22,"triangle",.2,.12);},
+  no:()=>tone(180,.35,"sawtooth",.1),
+  go:()=>tone(520,.2,"square",.08),
+  win:()=>[523,659,784,1047].forEach((f,i)=>tone(f,.28,"triangle",.2,i*.15))
+};
+const snd=k=>{if(SND)SFX[k]();};
+$("#snd").onclick=()=>{SND=!SND;$("#snd").textContent=SND?"🔊":"🔇";};
 discover();
 </script></body></html>
